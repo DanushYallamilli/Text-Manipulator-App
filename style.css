@@ -1,0 +1,147 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #6a5af9;
+    --primary-hover: #5647d6;
+    --secondary-color: #f3f3f3;
+    --secondary-hover: #e0e0e0;
+    --text-color: #222;
+    --text-on-primary: #ffffff;
+    --text-on-secondary: #333;
+    --container-bg: rgba(255, 255, 255, 0.25);
+    --border-color: rgba(255, 255, 255, 0.4);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes text-slide-out {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-20px); opacity: 0; }
+}
+
+@keyframes text-slide-in {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* The body::before rule should remain deleted */
+
+body {
+    position: relative;
+    overflow: hidden; 
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+
+    /* --- UPDATED SVG CODE IS HERE --- */
+    background-image: 
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' transform='rotate(-30, 300, 150)' style='font-size: 20px; font-weight: 600; fill: white; fill-opacity: 0.15;'%3E%E2%9C%A8 Danush Yallamilli %E2%80%A2 2024009908 %E2%80%A2 GDGoc %F0%9F%92%BB%3C/text%3E%3C/svg%3E"),
+        linear-gradient(45deg, #7b4397, #dc2430);
+
+    background-size: auto, 200% 200%;
+    animation: gradient-flow 15s ease-in-out infinite;
+}
+
+
+@keyframes gradient-flow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.app-container {
+    background: var(--container-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+    padding: 30px 40px;
+    border-radius: 16px;
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+#main-text {
+    color: var(--text-color);
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    font-weight: 600;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.text-out {
+    animation: text-slide-out 0.3s ease-in forwards;
+}
+.text-in {
+    animation: text-slide-in 0.3s ease-out forwards;
+}
+
+.controls, .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(106, 90, 249, 0.4);
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+button:active {
+    transform: translateY(-1px) scale(0.98);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#update-btn {
+    background-color: var(--primary-color);
+    color: var(--text-on-primary);
+}
+#update-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.actions button {
+    background-color: var(--secondary-color);
+    color: var(--text-on-secondary);
+}
+.actions button:hover {
+    background-color: var(--secondary-hover);
+}
